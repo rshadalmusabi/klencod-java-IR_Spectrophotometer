@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>IR Spectrophotometer Simulator</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main>
+
+<section id="sim">
+
+<h2>المحاكي — IR Simulator</h2>
+
+<p class="note">
+كل الأطياف بيانات محاكاة تعليمية.
+إعدادات المحاكي لا تعادل بالضرورة إعدادات جهاز حقيقي.
+</p>
+
+<div class="tabs">
+
+<button class="m on" data-m="free">
+Free Experiment
+</button>
+
+<button class="m" data-m="learn">
+Learning
+</button>
+
+<button class="m" data-m="train">
+Laboratory Training
+</button>
+
+</div>
+
+<div class="device">
+
+<div class="screen" id="screen">
+Power OFF
+</div>
+
+<div class="bay" id="bay">
+Sample Compartment: فارغ
+</div>
+
+<div class="row">
+
+<button id="bPower" class="btn">
+① Power
+</button>
+
+<button id="bBg" class="btn">
+③ Background Scan
+</button>
+
+<button id="bIns" class="btn">
+⑤ Insert Sample
+</button>
+
+<button id="bScan" class="btn pri">
+⑧ Start Scan
+</button>
+
+</div>
+
+</div>
+
+<div class="grid2">
+
+<label>
+④ العينة (Sample)
+<select id="smp"></select>
+</label>
+
+<label>
+نوع الطريقة
+
+<select id="meth">
+<option>ATR</option>
+<option>KBr Pellet</option>
+<option>Liquid Film</option>
+<option>Gas Cell</option>
+</select>
+
+</label>
+
+<label>
+⑥ Scans
+
+<select id="scans">
+<option>4</option>
+<option selected>16</option>
+<option>32</option>
+<option>64</option>
+</select>
+
+</label>
+
+<label>
+⑦ Resolution (cm⁻¹)
+
+<select id="res">
+<option>2</option>
+<option selected>4</option>
+<option>8</option>
+<option>16</option>
+</select>
+
+</label>
+
+<label>
+Noise
+
+<input
+type="range"
+id="noise"
+min="0"
+max="10"
+value="3">
+</label>
+
+<label>
+Y-Axis
+
+<select id="yax">
+<option value="T">Transmittance %</option>
+<option value="A">Absorbance</option>
+</select>
+
+</label>
+
+<label>
+من cm⁻¹
+
+<input
+type="number"
+id="wmax"
+value="4000"
+min="500"
+max="4000"
+step="100">
+
+</label>
+
+<label>
+إلى cm⁻¹
+
+<input
+type="number"
+id="wmin"
+value="400"
+min="400"
+max="3900"
+step="100">
+
+</label>
+
+<label>
+مقارنة مع
+
+<select id="cmp">
+<option value="">—</option>
+</select>
+
+</label>
+
+</div>
+
+<div class="card" id="steps"></div>
+
+<div class="card" id="msg">
+ابدأ بالضغط على Power.
+</div>
+
+<div class="card" id="train" hidden></div>
+
+<canvas id="cv" width="760" height="420"></canvas>
+
+<div class="row">
+
+<button id="bPng" class="btn">
+حفظ كصورة PNG
+</button>
+
+<button id="bCsv" class="btn">
+تصدير CSV
+</button>
+
+<button id="bPk" class="btn">
+إظهار/إخفاء القمم
+</button>
+
+<button id="bRep" class="btn pri">
+Generate Laboratory Report
+</button>
+
+</div>
+
+<div class="card" id="info">
+المس أي قمة لعرض تفسيرها.
+</div>
+
+<div class="card tw">
+
+<table id="ptab"></table>
+
+</div>
+
+</section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
