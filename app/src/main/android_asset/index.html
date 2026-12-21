@@ -12,15 +12,26 @@
 
 <body>
 
+<header class="top">
+    <button id="menu">☰</button>
+    <b>IR Spectrophotometer</b>
+    <button id="theme">◐</button>
+</header>
+
+<aside id="side">
+    <h3>IR Laboratory</h3>
+    <a href="#sim" class="on">المحاكي</a>
+    <a href="#report">التقرير</a>
+</aside>
+
 <main>
 
-<section id="sim">
+<section id="sim" class="on">
 
 <h2>المحاكي — IR Simulator</h2>
 
 <p class="note">
-كل الأطياف بيانات محاكاة تعليمية.
-إعدادات المحاكي لا تعادل بالضرورة إعدادات جهاز حقيقي.
+كل الأطياف بيانات محاكاة تعليمية وليست قياسات حقيقية.
 </p>
 
 <div class="tabs">
@@ -74,100 +85,71 @@ Sample Compartment: فارغ
 <div class="grid2">
 
 <label>
-④ العينة (Sample)
+العينة (Sample)
 <select id="smp"></select>
 </label>
 
 <label>
 نوع الطريقة
-
 <select id="meth">
 <option>ATR</option>
 <option>KBr Pellet</option>
 <option>Liquid Film</option>
 <option>Gas Cell</option>
 </select>
-
 </label>
 
 <label>
-⑥ Scans
-
+Scans
 <select id="scans">
 <option>4</option>
 <option selected>16</option>
 <option>32</option>
 <option>64</option>
 </select>
-
 </label>
 
 <label>
-⑦ Resolution (cm⁻¹)
-
+Resolution (cm⁻¹)
 <select id="res">
 <option>2</option>
 <option selected>4</option>
 <option>8</option>
 <option>16</option>
 </select>
-
 </label>
 
 <label>
 Noise
-
-<input
-type="range"
-id="noise"
-min="0"
-max="10"
-value="3">
+<input type="range" id="noise"
+min="0" max="10" value="3">
 </label>
 
 <label>
 Y-Axis
-
 <select id="yax">
 <option value="T">Transmittance %</option>
 <option value="A">Absorbance</option>
 </select>
-
 </label>
 
 <label>
 من cm⁻¹
-
-<input
-type="number"
-id="wmax"
-value="4000"
-min="500"
-max="4000"
-step="100">
-
+<input type="number" id="wmax"
+value="4000" min="500" max="4000" step="100">
 </label>
 
 <label>
 إلى cm⁻¹
-
-<input
-type="number"
-id="wmin"
-value="400"
-min="400"
-max="3900"
-step="100">
-
+<input type="number" id="wmin"
+value="400" min="400" max="3900" step="100">
 </label>
 
 <label>
 مقارنة مع
-
 <select id="cmp">
 <option value="">—</option>
 </select>
-
 </label>
 
 </div>
@@ -207,16 +189,33 @@ Generate Laboratory Report
 </div>
 
 <div class="card tw">
-
 <table id="ptab"></table>
-
 </div>
+
+</section>
+
+<section id="report" class="on" style="display:none">
+<h2>Laboratory Report</h2>
+
+<div id="rep" class="card">
+لم يتم إنشاء تقرير بعد.
+</div>
+
+<button class="btn pri" onclick="window.print()">
+طباعة / حفظ PDF
+</button>
 
 </section>
 
 </main>
 
 <script src="script.js"></script>
+
+<script>
+if (!location.hash) {
+    location.hash = "#sim";
+}
+</script>
 
 </body>
 </html>
